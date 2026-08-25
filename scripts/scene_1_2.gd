@@ -19,10 +19,12 @@ extends Node2D
 @onready var data_vis: Node2D = $"potions and enchantments/data vis"
 @onready var data_vis_animation_player: AnimationPlayer = $"potions and enchantments/data vis/AnimationPlayer"
 @onready var porimal_babu_hand: Sprite2D = $"Interractable_Area2D/porimal babu hand"
+@onready var door: Area2D = $door
 
 var player_in_desk = false
 var player_interracting_desk = false
 var in_advance_section = false
+var player_in_door = false
 var last_interact_time_msec := 0
 const INTERACT_COOLDOWN_MSEC := 1000
 const ADVANCE = Global.POTIONS_AND_ENCHANTMENTS["advanced"]
@@ -35,6 +37,7 @@ var highlight_targets: Dictionary
 var player_data: Dictionary = data.get("player", {})
 var image_rect_size = Vector2(50, 50)
 var current_list_mode := "ordinary"
+var next_scene = preload("res://scenes/scene 1.tscn").instantiate()
 var advanced_item_ids: Array[String] = []
 
 
@@ -238,6 +241,13 @@ func _on_right_released() -> void:
 	
 
 func _on_interract_released() -> void:
+	if player_in_door:
+		next_scene.player_initial_pos = Vector2(1450, 0)
+		get_tree().root.add_child(next_scene)
+		get_tree().current_scene.queue_free()
+		get_tree().current_scene = next_scene
+		return
+		
 	var now_msec := Time.get_ticks_msec()
 	if now_msec - last_interact_time_msec < INTERACT_COOLDOWN_MSEC:
 		return
@@ -407,3 +417,15 @@ func _on_cross_released() -> void:
 	remove_highlight()
 	interractable_area_2d.highlight(true)
 	on_screen_btns.dpad.modulate = Color(1, 1, 1, 1)
+
+
+func _on_door_body_entered(body) -> void:
+	if body == player:
+		door.highlight(true)
+		player_in_door = true
+
+
+func _on_door_body_exited(body) -> void:
+	if body == player:
+		door.highlight(false)
+		player_in_door = false

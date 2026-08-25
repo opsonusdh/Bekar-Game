@@ -264,7 +264,7 @@ func show_box(box):
 		data = Global.load_data()
 		_player = data.get("player", {})
 		hearts = int(_player.get("max_hearts", 3))
-		knowledge_scrape = int(_player.get("knowledge_scrape", 0))
+		knowledge_scrape = int(_player.get("knowledge_scraps", 0))
 		active_weapon = _player.get("active_weapon", "pensil")
 		enchantments = _player.get("enchantments_purchased", [])
 		obtained_weapon =  _player.get("obtained_weapons", [])

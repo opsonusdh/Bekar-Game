@@ -197,7 +197,7 @@ position = Vector2(-419.99994, 140.00006)
 scale = Vector2(3.2, 3.2)
 
 [node name="KnowledgeScraps" type="Sprite2D" parent="Control2/Control" unique_id=1805765917]
-position = Vector2(-553, -280.08743)
+position = Vector2(-568, -307)
 scale = Vector2(0.08, 0.08744526)
 texture = ExtResource("3_1w5d2")
 offset = Vector2(387.5, 275)
@@ -205,10 +205,10 @@ offset = Vector2(387.5, 275)
 [node name="coin label" type="Label" parent="Control2/Control" unique_id=198905420]
 texture_filter = 1
 layout_mode = 0
-offset_left = -477.0
-offset_top = -277.0
-offset_right = -190.0
-offset_bottom = -231.0
+offset_left = -492.0
+offset_top = -305.0
+offset_right = -205.0
+offset_bottom = -259.0
 text = "0"
 label_settings = SubResource("LabelSettings_1vivr")
 vertical_alignment = 1

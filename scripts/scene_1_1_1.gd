@@ -11,6 +11,7 @@ func _ready() -> void:
 	player.edit_attrs("jump_velocity_factor", 0.6667)
 	player.edit_attrs("shoot_factor", 1)
 	make_all_buttons_opacity(0.5)
+	set_checkpoint(Vector2(100, -100))
 
 func _before_level_completed(player_data: Dictionary) -> void:
 	player_data["completed_tutorial"] = true

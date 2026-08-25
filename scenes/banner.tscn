@@ -80,4 +80,5 @@ vertical_alignment = 1
 
 [node name="Text Button" parent="." unique_id=32277719 instance=ExtResource("4_yl27h")]
 
+[connection signal="gui_input" from="NinePatchRect" to="." method="_on_nine_patch_rect_gui_input"]
 [connection signal="button_clicked" from="Text Button" to="." method="_on_text_button_button_clicked"]

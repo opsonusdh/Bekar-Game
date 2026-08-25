@@ -105,7 +105,7 @@ const POTIONS_AND_ENCHANTMENTS := {
 			"name": "Multishot",
 			"id": "multishot",
 			"desc": "shoots three projectiles at once.",
-			"info": "projectiles = 3, range - 10%",
+			"info": "projectiles = 3, range - 20%",
 			"region": Rect2(Vector2(1205, 8), Vector2(225, 334)),
 			"scale": Vector2(0.5, 0.5),
 			"price": 30

@@ -3,6 +3,9 @@ extends Node2D
 var data = {}
 var player_in_door1 = false
 var player_in_door2 = false
+
+@export var player_initial_pos := Vector2(0, 0)
+
 @onready var player: CharacterBody2D = $CharacterBody1D
 @onready var touch_screen_button: TouchScreenButton = $TouchScreenButton
 @onready var curtain: Area2D = $curtain
@@ -27,6 +30,7 @@ func _ready() -> void:
 	elif _player.get("completed_btn_desc", false) and _player.get("completed_tutorial", false):
 		pass
 	Global.save_data(data)
+	player.global_position = player_initial_pos
 	await curtain.play_animation(curtain.FADEOUT)
 
 

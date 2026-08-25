@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://bc4638y5ri6wb" path="res://assets/knowledge scraps.png" id="11_cr2m5"]
 [ext_resource type="PackedScene" uid="uid://d263d0et0a5dr" path="res://scenes/on_screen_btns.tscn" id="11_ee38v"]
 [ext_resource type="FontFile" uid="uid://dx1fdpl0evyfh" path="res://font/GomePixel-DYJX1.otf" id="12_qg0nl"]
+[ext_resource type="Texture2D" uid="uid://dwyoq6wk4dk28" path="res://assets/classroom_door.png" id="16_f5mso"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8vrlf"]
 normal = Vector2(1, 0)
@@ -267,6 +268,13 @@ duration = 0.1
 [sub_resource type="Resource" id="Resource_e25k8"]
 script = ExtResource("8_e25k8")
 transition = 7
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ql4es"]
+atlas = ExtResource("16_f5mso")
+region = Rect2(62, 152, 102, 470)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v5gy4"]
+size = Vector2(218, 525)
 
 [node name="Node2D" type="Node2D" unique_id=2140072350]
 texture_filter = 1
@@ -527,7 +535,25 @@ metadata/_custom_type_script = "uid://bhexx6mj1xv3q"
 
 [node name="on_screen_btns" parent="." unique_id=142624398 instance=ExtResource("11_ee38v")]
 
+[node name="door" parent="." unique_id=847569597 node_paths=PackedStringArray("sprite_2d", "collision_shape_2d") instance=ExtResource("5_v2gml")]
+z_index = 1
+position = Vector2(-765, 31)
+sprite_2d = NodePath("Sprite2D")
+collision_shape_2d = NodePath("CollisionShape2D")
+shadow_scale = 2.225
+
+[node name="Sprite2D" type="Sprite2D" parent="door" unique_id=739613160]
+position = Vector2(-8, 40)
+scale = Vector2(0.155, 0.695)
+texture = SubResource("AtlasTexture_ql4es")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door" unique_id=1836201559]
+position = Vector2(100, 18)
+shape = SubResource("RectangleShape2D_v5gy4")
+
 [connection signal="body_entered" from="Interractable_Area2D" to="." method="_on_interractable_area_2d_body_entered"]
 [connection signal="body_exited" from="Interractable_Area2D" to="." method="_on_interractable_area_2d_body_exited"]
 [connection signal="released" from="potions and enchantments/cross" to="." method="_on_cross_released"]
 [connection signal="button_pressed" from="on_screen_btns" to="." method="_on_on_screen_btns_button_pressed"]
+[connection signal="body_entered" from="door" to="." method="_on_door_body_entered"]
+[connection signal="body_exited" from="door" to="." method="_on_door_body_exited"]

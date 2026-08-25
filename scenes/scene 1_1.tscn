@@ -76,6 +76,7 @@ button_label = "->"
 button_scale = Vector2(0.2, 0.2)
 button_label_shadow_color = Color(6.9870377, 0, 0, 0)
 button_label_shadow_size = 0.0
+self_button = true
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="kochu" unique_id=822134490]
 position = Vector2(405, 53)

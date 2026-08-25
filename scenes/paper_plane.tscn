@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bvc2dpmltitb6"]
+
+[ext_resource type="Script" uid="uid://8i4ycg1aekmo" path="res://scripts/paper_plane.gd" id="1_em48o"]
+[ext_resource type="Texture2D" uid="uid://keejvul8pea5" path="res://assets/scene 2_1.png" id="1_xv0nu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
+atlas = ExtResource("1_xv0nu")
+region = Rect2(45, 289, 126, 87)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_8vrlf"]
+points = PackedVector2Array(19, -13, 5, 12, -1, 8, -8, 12, -10, 2, -19, -3)
+
+[node name="paper plane" type="Area2D" unique_id=1484987317 groups=["enemy"]]
+script = ExtResource("1_em48o")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1095795482]
+rotation = 0.60607284
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_1vivr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=378664723]
+rotation = 0.60680085
+shape = SubResource("ConvexPolygonShape2D_8vrlf")

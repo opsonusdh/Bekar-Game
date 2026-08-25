@@ -19,6 +19,7 @@ var _player = data.get("player", {})
 var health = _player.get("max_hearts", 3)
 var speed = _player.get("speed", 300)
 var jump_velocity = _player.get("jump_velocity", -600)
+var active_config = _player.get("current_enchantment_config", [])
 
 var running_sound = preload("res://audio/running.mp3")
 var jumping_sound = preload("res://audio/jump.mp3")
@@ -45,16 +46,24 @@ var is_rising = false
 var is_jumping = false
 var is_crowching = false
 var is_shooting = false
-var current_dir := 1.0
+var current_dir := Vector2(1, 0)
 var cooldown := 0.0
 var position_lock := false
 var pos_factor = 1
 var will_jump = true
 var will_jump_within = 0
+var accuracy_enabled = false
+var multishot_enabled = false
+var angle_theta = 30
+var angle_rad = deg_to_rad(30)
 #var is_dashing = false
 
 func _ready() -> void:
 	Global.Player_weapon_changed.connect(_on_player_weapon_changed)
+	if active_config.has("accuracy"):
+		accuracy_enabled = true
+	if active_config.has("multishot"):
+		multishot_enabled = true
 	
 func _on_player_weapon_changed(new_weapon):
 	active_weapon = new_weapon
@@ -84,7 +93,10 @@ func shoot(projectile_velocity: Vector2) -> void:
 	projectile.hostile_bodies.append("enemy")
 	projectile.scale = Vector2.ONE * weapon["scale"] * scale
 	projectile.is_hostile = false
+	projectile.accuracy_enabled = accuracy_enabled
 	projectile.disappear_time = weapon["disappear_time"]*scale.x
+	if multishot_enabled:
+		projectile.disappear_time *= 0.8  
 	projectile.change_sprite_dir()
 	
 	get_tree().current_scene.add_child(projectile)
@@ -94,30 +106,35 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	var direction := Input.get_axis("go left", "go right")
+	var direction := Input.get_vector("go left", "go right", "go down", "go up")
 	
 	cooldown -= delta
 	if is_shooting and cooldown <= 0 and shootable:
-		var shoot_dir := Vector2(current_dir, 0)
+		var shoot_dir := Vector2(current_dir.x, -current_dir.y).normalized()
 
 		if position_lock:
-			shoot_dir = Vector2.ZERO
-
-			if Input.is_action_pressed("go right"):
-				shoot_dir.x += 1
-			if Input.is_action_pressed("go left"):
-				shoot_dir.x -= 1
-			if Input.is_action_pressed("go down"):
-				shoot_dir.y += 1
-			if Input.is_action_pressed("go up"):
-				shoot_dir.y -= 1
+			shoot_dir = direction
 
 			if shoot_dir == Vector2.ZERO:
-				shoot_dir.x = current_dir
+				shoot_dir = Vector2(current_dir.x, -current_dir.y).normalized()
 
 			shoot_dir = shoot_dir.normalized()
-		
-		shoot(shoot_dir * (shoot_factor * weapon["shooting_speed"]))
+
+		var bullet_speed = weapon["shooting_speed"]
+
+		if accuracy_enabled:
+			bullet_speed *= 0.8
+
+		# Add player's velocity only at the moment of firing
+		shoot(shoot_dir * bullet_speed + velocity)
+
+		if multishot_enabled:
+			var dir_p = shoot_dir.rotated(angle_rad).normalized()
+			var dir_n = shoot_dir.rotated(-angle_rad).normalized()
+
+			shoot(dir_p * bullet_speed + velocity)
+			shoot(dir_n * bullet_speed + velocity)
+
 		cooldown = weapon["shootout_cooldown"]
 	
 	if is_on_floor() and is_jumping:
@@ -177,11 +194,11 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	if direction:
 		current_dir = direction
-	if direction and not is_crowching and movable:
-		if direction > 0:
+	if direction.x and not is_crowching and movable:
+		if direction.x > 0:
 			animated_sprite.flip_h = false
 			shooting_point.position = Vector2(20, -2)
-		if direction < 0:
+		if direction.x < 0:
 			animated_sprite.flip_h = true
 			shooting_point.position = Vector2(-20, -2)
 			
@@ -190,7 +207,7 @@ func _physics_process(delta: float) -> void:
 			#velocity.x = direction * DASH_SPEED
 		#else:
 		if not position_lock:
-			velocity.x = direction * speed * speed_factor
+			velocity.x = direction.x * speed * speed_factor
 	else:
 		if movable:
 			velocity.x = move_toward(velocity.x, 0, speed * speed_factor)
@@ -209,19 +226,22 @@ func _physics_process(delta: float) -> void:
 	
 	else:
 		if is_on_floor() and not is_rising and movable:
-			if direction:
-				if direction > 0:
+			if direction.x:
+				if direction.x > 0:
 					animated_sprite.play("running")
 					animated_sprite.flip_h = false
-				elif direction < 0:
+				elif direction.x < 0:
 					animated_sprite.play("running")
 					animated_sprite.flip_h = true
-				audio_stream_player.stream = running_sound
-				audio_stream_player.play(0.07)
+				if !audio_stream_player.playing and not position_lock:
+					audio_stream_player.stream = running_sound
+					audio_stream_player.play(0.07)
 			else:
 				animated_sprite.play("idle")
+				audio_stream_player.stop()
 	if is_crowching:
 		animated_sprite.play("crouch")
+		audio_stream_player.stop()
 	if is_shooting and shootable:
 		animated_sprite.play("shooting")
 
