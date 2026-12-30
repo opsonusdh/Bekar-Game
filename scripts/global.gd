@@ -204,6 +204,11 @@ const PLAYER_INIT_DATA := {
 	"current_enchantment_config": [],
 }
 
+const LEVEL_DATA = {
+	"1": "res://scenes/scene 1_1_1.tscn",
+	"3": "res://scenes/scene 2_1.tscn"
+} 
+
 ## Default save file template.
 ##
 ## This dictionary represents the initial save data that will be

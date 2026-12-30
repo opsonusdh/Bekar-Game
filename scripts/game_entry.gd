@@ -18,6 +18,7 @@ func _ready() -> void:
 	else:
 		data = Global.load_data()
 		data["current_scene"] = get_tree().current_scene.scene_file_path
+		data["current_pos"] = null
 		
 		
 	if not data.get("plater", {}).get("completed_tutorial", false):

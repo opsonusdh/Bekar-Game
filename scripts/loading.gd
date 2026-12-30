@@ -61,7 +61,7 @@ func _ready() -> void:
 func _on_any_button_clicked(id: int):
 	if id == 0:
 		if data:
-			get_tree().change_scene_to_file(data["current_scene"])
+			get_tree().change_scene_to_file(data.get("current_scene", "res://scenes/game entry.tscn"))
 		else:
 			get_tree().change_scene_to_file("res://scenes/game entry.tscn")
 	elif id == 1:

@@ -93,6 +93,7 @@ func shoot(projectile_velocity: Vector2) -> void:
 	projectile.hostile_bodies.append("enemy")
 	projectile.scale = Vector2.ONE * weapon["scale"] * scale
 	projectile.is_hostile = false
+	projectile.z_index = 4
 	projectile.accuracy_enabled = accuracy_enabled
 	projectile.disappear_time = weapon["disappear_time"]*scale.x
 	if multishot_enabled:
@@ -106,17 +107,17 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	
-	var direction := Input.get_vector("go left", "go right", "go down", "go up")
+	var direction := Input.get_vector("go left", "go right", "go up", "go down")
 	
 	cooldown -= delta
 	if is_shooting and cooldown <= 0 and shootable:
-		var shoot_dir := Vector2(current_dir.x, -current_dir.y).normalized()
+		var shoot_dir := Vector2(current_dir.x, 0).normalized()
 
 		if position_lock:
 			shoot_dir = direction
 
 			if shoot_dir == Vector2.ZERO:
-				shoot_dir = Vector2(current_dir.x, -current_dir.y).normalized()
+				shoot_dir = Vector2(current_dir.x, current_dir.y).normalized()
 
 			shoot_dir = shoot_dir.normalized()
 
@@ -126,7 +127,7 @@ func _physics_process(delta: float) -> void:
 			bullet_speed *= 0.8
 
 		# Add player's velocity only at the moment of firing
-		shoot(shoot_dir * bullet_speed + velocity)
+		shoot(shoot_dir * bullet_speed + Vector2(velocity.x, 0))
 
 		if multishot_enabled:
 			var dir_p = shoot_dir.rotated(angle_rad).normalized()
@@ -149,6 +150,7 @@ func _physics_process(delta: float) -> void:
 			animated_sprite.play("jump")
 			audio_stream_player.stop()
 			audio_stream_player.stream = jumping_sound
+			audio_stream_player.pitch_scale = 1
 			audio_stream_player.play(0.025)
 		elif !is_on_floor() and will_jump_within > 0:
 			will_jump_within -= delta
@@ -163,6 +165,7 @@ func _physics_process(delta: float) -> void:
 			is_jumping = true
 			animated_sprite.play("jump")
 			audio_stream_player.stream = jumping_sound
+			audio_stream_player.pitch_scale = 1
 			audio_stream_player.play(0.025)
 		else:
 			will_jump = true
@@ -222,6 +225,7 @@ func _physics_process(delta: float) -> void:
 	elif (not is_falling) and was_falling and (not is_jumping):
 		animated_sprite.play("fallen")
 		audio_stream_player.stream = grond_hit_sound
+		audio_stream_player.pitch_scale = 1
 		audio_stream_player.play(0.07)
 	
 	else:
@@ -235,6 +239,7 @@ func _physics_process(delta: float) -> void:
 					animated_sprite.flip_h = true
 				if !audio_stream_player.playing and not position_lock:
 					audio_stream_player.stream = running_sound
+					audio_stream_player.pitch_scale = 0.75
 					audio_stream_player.play(0.07)
 			else:
 				animated_sprite.play("idle")

@@ -4,9 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://bu3caq8g5e2qc" path="res://scenes/player_1d.tscn" id="1_lki8s"]
 [ext_resource type="PackedScene" uid="uid://cs5qekpvbxd67" path="res://scenes/background.tscn" id="2_t6bmd"]
 [ext_resource type="Texture2D" uid="uid://dfn08d7l8ofxk" path="res://assets/school coridoor background.jpeg" id="3_d7a6c"]
+[ext_resource type="PackedScene" uid="uid://4a0k1nlwpcgf" path="res://scenes/level_details_dialouge.tscn" id="3_nuaym"]
 [ext_resource type="PackedScene" uid="uid://clwbo46x660qg" path="res://scenes/foreground.tscn" id="4_g2j0d"]
 [ext_resource type="Texture2D" uid="uid://bug5yjdng727f" path="res://assets/school coridoor foreground.png" id="5_p837x"]
 [ext_resource type="PackedScene" uid="uid://c40k3aotf1fgm" path="res://scenes/border.tscn" id="6_t6bmd"]
+[ext_resource type="Texture2D" uid="uid://c2uqkh1l73bjs" path="res://assets/paintings.png" id="7_qobn3"]
 [ext_resource type="Texture2D" uid="uid://tbm313g6v22r" path="res://assets/wall painting 0.png" id="7_ybqas"]
 [ext_resource type="Texture2D" uid="uid://dxtwu6st48gt5" path="res://assets/class id.png" id="8_p837x"]
 [ext_resource type="FontFile" uid="uid://1qvf4bfa6e1h" path="res://font/Minecraft.ttf" id="9_r02jg"]
@@ -23,16 +25,18 @@ region = Rect2(10, 26, 1605, 894)
 [sub_resource type="AtlasTexture" id="AtlasTexture_1vivr"]
 atlas = ExtResource("5_p837x")
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_v5gy4"]
-normal = Vector2(0.999983, 0.005830805)
-distance = 11.993965
+[sub_resource type="AtlasTexture" id="AtlasTexture_82l5q"]
+atlas = ExtResource("7_qobn3")
+region = Rect2(16, 773, 349, 231)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8vrlf"]
-normal = Vector2(-1, 0)
-distance = 18.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuaym"]
+size = Vector2(99, 727)
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1vivr"]
-distance = 44.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qobn3"]
+size = Vector2(174, 749)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_82l5q"]
+size = Vector2(4019, 32)
 
 [sub_resource type="LabelSettings" id="LabelSettings_1vivr"]
 font = ExtResource("9_r02jg")
@@ -51,19 +55,121 @@ load_path = "res://.godot/imported/go btn.png-15ea74450bdf4284a5d35757a333d9fb.c
 atlas = ExtResource("10_ig65t")
 region = Rect2(1, 1, 15, 15)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v5gy4"]
+size = Vector2(339, 517)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vrlf"]
+atlas = ExtResource("10_ig65t")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5gy4"]
+atlas = ExtResource("10_ig65t")
+region = Rect2(-1, -1, 17, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_auskg"]
+atlas = ExtResource("3_d7a6c")
+region = Rect2(13, 13, 692, 229)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_re2el"]
+size = Vector2(192, 791)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2djbb"]
+size = Vector2(130, 974)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gyrtv"]
+size = Vector2(3673, 213)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qbdty"]
+size = Vector2(263.5, 637)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2pp6"]
+atlas = ExtResource("10_ig65t")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u7cuq"]
+atlas = ExtResource("12_6r6dc")
+region = Rect2(13, 18, 228, 383)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_auskg"]
+size = Vector2(229, 382)
+
+[sub_resource type="Animation" id="Animation_c5v21"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_ibtia"]
+resource_name = "popin"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2yo6c"]
+resource_name = "popout"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nuaym"]
+_data = {
+&"RESET": SubResource("Animation_c5v21"),
+&"popin": SubResource("Animation_ibtia"),
+&"popout": SubResource("Animation_2yo6c")
+}
+
 [node name="scene 1" type="Node2D" unique_id=1330261440]
+texture_filter = 3
 script = ExtResource("1_d7a6c")
 
 [node name="CharacterBody1D" parent="." unique_id=1361898952 instance=ExtResource("1_lki8s")]
-z_index = 2
+z_index = 3
 scale = Vector2(4, 4)
 
 [node name="Camera2D" type="Camera2D" parent="CharacterBody1D" unique_id=1381219682]
-zoom = Vector2(1.225, 1.225)
-limit_left = -452
-limit_top = -317
-limit_right = 2793
-limit_bottom = 211
+zoom = Vector2(1.5, 1.5)
+limit_left = -449
+limit_right = 2754
+limit_bottom = 210
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
@@ -78,21 +184,24 @@ position = Vector2(1956, 6)
 texture = SubResource("AtlasTexture_xqnbp")
 
 [node name="foreground" parent="back and fore ground" unique_id=711558214 instance=ExtResource("4_g2j0d")]
+z_index = 5
 position = Vector2(52, -55)
 texture = SubResource("AtlasTexture_1vivr")
 
 [node name="foreground2" parent="back and fore ground" unique_id=221200850 instance=ExtResource("4_g2j0d")]
+z_index = 5
 position = Vector2(3252, -55)
 texture = SubResource("AtlasTexture_1vivr")
 
 [node name="foreground3" parent="back and fore ground" unique_id=584611368 instance=ExtResource("4_g2j0d")]
+z_index = 5
 position = Vector2(1652, -55)
 texture = SubResource("AtlasTexture_1vivr")
 
 [node name="Sprite2D" type="Sprite2D" parent="back and fore ground" unique_id=1382763800]
 position = Vector2(-30, -86.00001)
 scale = Vector2(0.61406255, 0.5865385)
-texture = ExtResource("7_ybqas")
+texture = SubResource("AtlasTexture_82l5q")
 
 [node name="borders" type="Node2D" parent="." unique_id=370352144]
 
@@ -100,20 +209,22 @@ texture = ExtResource("7_ybqas")
 position = Vector2(-458, -50)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D3" unique_id=1434977221]
-shape = SubResource("WorldBoundaryShape2D_v5gy4")
+position = Vector2(-9, -46.5)
+shape = SubResource("RectangleShape2D_nuaym")
 
 [node name="StaticBody2D2" parent="borders" unique_id=1326664099 instance=ExtResource("6_t6bmd")]
 position = Vector2(2765, 19)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D2" unique_id=1587956563]
-shape = SubResource("WorldBoundaryShape2D_8vrlf")
+position = Vector2(58, -122)
+shape = SubResource("RectangleShape2D_qobn3")
 
 [node name="StaticBody2D" parent="borders" unique_id=715357717 instance=ExtResource("6_t6bmd")]
-visible = false
 position = Vector2(-9, 244)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="borders/StaticBody2D" unique_id=472691672]
-shape = SubResource("WorldBoundaryShape2D_1vivr")
+position = Vector2(1187.5, -26)
+shape = SubResource("RectangleShape2D_82l5q")
 
 [node name="class names" type="Node2D" parent="." unique_id=800855354]
 
@@ -135,6 +246,7 @@ text = "5-A"
 label_settings = SubResource("LabelSettings_1vivr")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Sprite2D3" type="Sprite2D" parent="class names" unique_id=1486352569]
 texture_filter = 1
@@ -154,6 +266,7 @@ text = "5-B"
 label_settings = SubResource("LabelSettings_1vivr")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="areas" type="Node2D" parent="." unique_id=1207059567]
 
@@ -165,7 +278,7 @@ position = Vector2(-1, -10)
 shape = SubResource("RectangleShape2D_1vivr")
 
 [node name="Interractable_Area2D" parent="areas" unique_id=1104267306 node_paths=PackedStringArray("sprite_2d", "collision_shape_2d") instance=ExtResource("11_jdgsh")]
-z_index = 1
+z_index = 2
 position = Vector2(1352, -9)
 sprite_2d = NodePath("Sprite2D")
 collision_shape_2d = NodePath("CollisionShape2D")
@@ -194,8 +307,191 @@ scale = Vector2(7.535, 7.535)
 
 [node name="on_screen_btns" parent="." unique_id=142624398 instance=ExtResource("14_rbtea")]
 
+[node name="scene 1-2 turn_pt" type="Area2D" parent="." unique_id=1594157854]
+position = Vector2(2645, 19)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scene 1-2 turn_pt" unique_id=173243806]
+position = Vector2(-20.5, -75.5)
+shape = SubResource("RectangleShape2D_v5gy4")
+
+[node name="TouchScreenButton2" type="TouchScreenButton" parent="." unique_id=632766100]
+visible = false
+position = Vector2(2530, -67)
+scale = Vector2(3.5, 3.5)
+texture_normal = SubResource("AtlasTexture_8vrlf")
+texture_pressed = SubResource("AtlasTexture_v5gy4")
+
+[node name="back and fore ground_2" type="Node2D" parent="." unique_id=1512915466]
+position = Vector2(0, 1000)
+
+[node name="background" parent="back and fore ground_2" unique_id=926550902 instance=ExtResource("2_t6bmd")]
+position = Vector2(351, 6)
+texture = SubResource("AtlasTexture_xqnbp")
+
+[node name="background2" parent="back and fore ground_2" unique_id=1988767928 instance=ExtResource("2_t6bmd")]
+position = Vector2(1956, 6)
+texture = SubResource("AtlasTexture_xqnbp")
+
+[node name="foreground" parent="back and fore ground_2" unique_id=2086290949 instance=ExtResource("4_g2j0d")]
+z_index = 5
+position = Vector2(1.64, -57.125)
+texture = SubResource("AtlasTexture_1vivr")
+
+[node name="foreground2" parent="back and fore ground_2" unique_id=1416016105 instance=ExtResource("4_g2j0d")]
+z_index = 5
+position = Vector2(3252, -57.055)
+texture = SubResource("AtlasTexture_1vivr")
+
+[node name="foreground3" parent="back and fore ground_2" unique_id=2081200326 instance=ExtResource("4_g2j0d")]
+z_index = 5
+position = Vector2(1649.485, -57.1)
+scale = Vector2(1.065, 1)
+texture = SubResource("AtlasTexture_1vivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="back and fore ground_2" unique_id=748612661]
+position = Vector2(-30, -86.00001)
+scale = Vector2(0.61406255, 0.5865385)
+texture = ExtResource("7_ybqas")
+
+[node name="TextureRect" type="TextureRect" parent="back and fore ground_2" unique_id=1491326776]
+offset_left = -1079.0
+offset_top = -441.0
+offset_right = -387.0
+offset_bottom = -212.0
+texture = SubResource("AtlasTexture_auskg")
+
+[node name="borders_2" type="Node2D" parent="." unique_id=1671086865]
+position = Vector2(0, 1000)
+
+[node name="StaticBody2D3" parent="borders_2" unique_id=797309204 instance=ExtResource("6_t6bmd")]
+position = Vector2(-458, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders_2/StaticBody2D3" unique_id=635344935]
+position = Vector2(-272, 23)
+shape = SubResource("RectangleShape2D_re2el")
+
+[node name="StaticBody2D2" parent="borders_2" unique_id=1865843626 instance=ExtResource("6_t6bmd")]
+position = Vector2(2765, 19)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders_2/StaticBody2D2" unique_id=83511121]
+position = Vector2(8, -11)
+shape = SubResource("RectangleShape2D_2djbb")
+
+[node name="StaticBody2D" parent="borders_2" unique_id=1725782559 instance=ExtResource("6_t6bmd")]
+position = Vector2(-9, 244)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="borders_2/StaticBody2D" unique_id=555848118]
+position = Vector2(1248, 58)
+shape = SubResource("RectangleShape2D_gyrtv")
+
+[node name="class names2" type="Node2D" parent="." unique_id=682323953]
+position = Vector2(0, 1000)
+
+[node name="Sprite2D" type="Sprite2D" parent="class names2" unique_id=1714304601]
+texture_filter = 1
+position = Vector2(-256, -262)
+scale = Vector2(4, 4)
+texture = ExtResource("8_p837x")
+
+[node name="Label" type="Label" parent="class names2/Sprite2D" unique_id=1503869872]
+offset_left = -18.5
+offset_top = -10.0
+offset_right = 8.5
+offset_bottom = 6.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(5.265, 2.695)
+offset_transform_scale = Vector2(0.5, 0.5)
+text = "5-C"
+label_settings = SubResource("LabelSettings_1vivr")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D3" type="Sprite2D" parent="class names2" unique_id=2042744750]
+texture_filter = 1
+position = Vector2(1344.16, -262)
+scale = Vector2(4, 4)
+texture = ExtResource("8_p837x")
+
+[node name="Label" type="Label" parent="class names2/Sprite2D3" unique_id=1329786532]
+offset_left = -18.2575
+offset_top = -9.75
+offset_right = 8.7425
+offset_bottom = 6.25
+offset_transform_enabled = true
+offset_transform_position = Vector2(5.265, 2.695)
+offset_transform_scale = Vector2(0.5, 0.5)
+text = "5-B"
+label_settings = SubResource("LabelSettings_1vivr")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="scene 2-1 turn_pt" type="Area2D" parent="." unique_id=278124964]
+position = Vector2(-448, 1016)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scene 2-1 turn_pt" unique_id=2044052156]
+position = Vector2(-54.25, -109)
+shape = SubResource("RectangleShape2D_qbdty")
+
+[node name="TouchScreenButton3" type="TouchScreenButton" parent="." unique_id=81028009]
+visible = false
+position = Vector2(-377, 947)
+scale = Vector2(-3.5, 3.5)
+texture_normal = SubResource("AtlasTexture_d2pp6")
+texture_pressed = SubResource("AtlasTexture_v5gy4")
+
+[node name="scene 2" type="Node2D" parent="." unique_id=1301755750]
+
+[node name="Interractable_Area2D2" parent="scene 2" unique_id=1921315823 node_paths=PackedStringArray("sprite_2d", "collision_shape_2d") instance=ExtResource("11_jdgsh")]
+z_index = 2
+position = Vector2(-256, 982)
+sprite_2d = NodePath("Sprite2D")
+collision_shape_2d = NodePath("CollisionShape2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="scene 2/Interractable_Area2D2" unique_id=1935391788]
+position = Vector2(-1, -10)
+texture = SubResource("AtlasTexture_u7cuq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="scene 2/Interractable_Area2D2" unique_id=2018933100]
+position = Vector2(-1.5, -9)
+shape = SubResource("RectangleShape2D_auskg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=991026992]
+process_priority = 4
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=653101261]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer/Control" unique_id=962146714]
+scale = Vector2(2, 2)
+
+[node name="NinePatchRect" parent="CanvasLayer/Control/Node2D" unique_id=2036189691 instance=ExtResource("3_nuaym")]
+offset_left = -50.0
+offset_top = -25.25
+offset_right = 50.0
+offset_bottom = 25.25
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="CanvasLayer/Control/Node2D/NinePatchRect" unique_id=1883527369]
+libraries/ = SubResource("AnimationLibrary_nuaym")
+
 [connection signal="body_entered" from="areas/Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="areas/Area2D" to="." method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="areas/Interractable_Area2D" to="." method="_on_interractable_area_2d_body_entered"]
 [connection signal="body_exited" from="areas/Interractable_Area2D" to="." method="_on_interractable_area_2d_body_exited"]
 [connection signal="button_pressed" from="on_screen_btns" to="." method="_on_on_screen_btns_button_pressed"]
+[connection signal="body_entered" from="scene 1-2 turn_pt" to="." method="_on_scene_1_2_turn_pt_body_entered"]
+[connection signal="body_exited" from="scene 1-2 turn_pt" to="." method="_on_scene_1_2_turn_pt_body_exited"]
+[connection signal="pressed" from="TouchScreenButton2" to="." method="_on_touch_screen_button_2_pressed"]
+[connection signal="body_entered" from="scene 2-1 turn_pt" to="." method="_on_scene_21_turn_pt_body_entered"]
+[connection signal="body_exited" from="scene 2-1 turn_pt" to="." method="_on_scene_21_turn_pt_body_exited"]
+[connection signal="pressed" from="TouchScreenButton3" to="." method="_on_touch_screen_button_3_pressed"]
+[connection signal="body_entered" from="scene 2/Interractable_Area2D2" to="." method="_on_interractable_area_2d_2_body_entered"]
+[connection signal="body_exited" from="scene 2/Interractable_Area2D2" to="." method="_on_interractable_area_2d_2_body_exited"]
